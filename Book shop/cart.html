@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart - PageTurner</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+/* Header */
+
+header{
+    background:#4a148c;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* Cart */
+
+.cart-container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.cart-container h1{
+    text-align:center;
+    color:#4a148c;
+    margin-bottom:30px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    border-bottom:1px solid #ddd;
+}
+
+.book-name{
+    font-size:20px;
+    font-weight:bold;
+}
+
+.book-price{
+    color:green;
+    font-weight:bold;
+}
+
+.remove-btn{
+    background:red;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.remove-btn:hover{
+    background:darkred;
+}
+
+.total-section{
+    text-align:right;
+    margin-top:25px;
+}
+
+.total-section h2{
+    color:#4a148c;
+    margin-bottom:15px;
+}
+
+.checkout-btn{
+    background:#4a148c;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.clear-btn{
+    background:red;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    margin-left:10px;
+}
+
+.empty{
+    text-align:center;
+    font-size:22px;
+    padding:30px;
+}
+
+/* Footer */
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+/* Newsletter */
+
+.newsletter{
+    background:#4a148c;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.newsletter input{
+    padding:12px;
+    width:300px;
+    border:none;
+    border-radius:5px;
+}
+
+.newsletter button{
+    padding:12px 20px;
+    background:#ff9800;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Dark Mode */
+
+.dark{
+    background:#121212;
+    color:white;
+}
+
+.dark header{
+    background:#000;
+}
+
+.dark footer{
+    background:#000;
+}
+
+.dark .cart-container,
+.dark .book,
+.dark .category-card,
+.dark .feature,
+.dark .card,
+.dark .contact-form,
+.dark .contact-info,
+.dark .member{
+    background:#222;
+    color:white;
+}
+
+.dark input,
+.dark textarea{
+    background:#333;
+    color:white;
+    border:1px solid #555;
+}
+
+.dark .book-price{
+    color:#4caf50;
+}
+
+/* Button */
+
+#darkBtn{
+    background:#ff9800;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+#darkBtn:hover{
+    background:#e68900;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<div class="logo">📚 PageTurner</div>
+
+<nav>
+<a href="home.html">Home</a>
+<a href="books.html">Books</a>
+<a href="category.html">Categories</a>
+<a href="contact.html">Contact</a>
+<a href="about.html">About</a>
+<a href="cart.html">🛒 Cart</a>
+</nav>
+
+<button id="darkBtn">🌙 Dark Mode</button>
+
+</header>
+
+<div class="cart-container">
+
+<h1>🛒 Shopping Cart</h1>
+
+<div id="cartItems"></div>
+
+<div class="total-section">
+
+<h2>Total: ₹<span id="total">0</span></h2>
+
+<button class="checkout-btn">
+Proceed To Checkout
+</button>
+
+<button class="clear-btn" onclick="clearCart()">
+Clear Cart
+</button>
+
+</div>
+
+</div>
+
+<section class="newsletter">
+
+    <h2>Subscribe to Our Newsletter</h2>
+    <br>
+
+    <input type="email" placeholder="Enter your email">
+
+    <button>Subscribe</button>
+
+</section>
+
+<footer>
+<p>© 2026 PageTurner | All Rights Reserved</p>
+</footer>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+function loadCart(){
+
+let cartItems =
+document.getElementById("cartItems");
+
+let total = 0;
+
+cartItems.innerHTML = "";
+
+if(cart.length===0){
+
+cartItems.innerHTML=
+'<div class="empty">Your Cart Is Empty 🛒</div>';
+
+document.getElementById("total").innerText=0;
+
+return;
+
+}
+
+cart.forEach((item,index)=>{
+
+total += item.price;
+
+cartItems.innerHTML += `
+
+<div class="cart-item">
+
+<div>
+<div class="book-name">${item.name}</div>
+<div class="book-price">₹${item.price}</div>
+</div>
+
+<button
+class="remove-btn"
+onclick="removeItem(${index})">
+Remove
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("total").innerText=total;
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+loadCart();
+
+}
+
+function clearCart(){
+
+localStorage.removeItem("cart");
+
+cart=[];
+
+loadCart();
+
+}
+
+loadCart();
+
+</script>
+
+<script>
+
+const darkBtn =
+document.getElementById("darkBtn");
+
+darkBtn.addEventListener("click",()=>{
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+
+        darkBtn.innerHTML =
+        "☀️ Light Mode";
+
+        localStorage.setItem(
+        "theme",
+        "dark"
+        );
+
+    }
+    else{
+
+        darkBtn.innerHTML =
+        "🌙 Dark Mode";
+
+        localStorage.setItem(
+        "theme",
+        "light"
+        );
+
+    }
+
+});
+
+/* Remember Theme After Refresh */
+
+if(localStorage.getItem("theme")==="dark"){
+
+    document.body.classList.add("dark");
+
+    darkBtn.innerHTML =
+    "☀️ Light Mode";
+
+}
+
+</script>
+
+</body>
+</html>

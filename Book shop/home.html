@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PageTurner</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f8f9fa;
+}
+
+/* Header */
+
+header{
+    background:#4a148c;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:#ffd54f;
+}
+
+/* Hero Section */
+
+.hero{
+    height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+
+    background:
+    linear-gradient(
+    rgba(74,20,140,0.7),
+    rgba(74,20,140,0.7)),
+    url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f")
+    center/cover;
+}
+
+.hero-content h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:22px;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 30px;
+    background:#ff9800;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:18px;
+}
+
+/* Features */
+
+.features{
+    padding:70px 10%;
+    text-align:center;
+}
+
+.features h2{
+    margin-bottom:40px;
+    color:#4a148c;
+}
+
+.feature-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.feature{
+    background:white;
+    width:300px;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Best Sellers */
+
+.books{
+    padding:70px 10%;
+    background:white;
+}
+
+.books h2{
+    text-align:center;
+    color:#4a148c;
+    margin-bottom:40px;
+}
+
+.book-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.book{
+    width:250px;
+    background:#f4f4f4;
+    border-radius:10px;
+    overflow:hidden;
+    text-align:center;
+}
+
+.book img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.book h3{
+    margin:15px;
+}
+
+.book p{
+    color:green;
+    font-weight:bold;
+}
+
+/* Newsletter */
+
+.newsletter{
+    background:#4a148c;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.newsletter input{
+    padding:12px;
+    width:300px;
+    border:none;
+    border-radius:5px;
+}
+
+.newsletter button{
+    padding:12px 20px;
+    background:#ff9800;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Footer */
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:40px;
+}
+
+.hero-content p{
+    font-size:18px;
+}
+
+header{
+    flex-direction:column;
+}
+
+nav{
+    margin-top:10px;
+}
+
+}
+
+.search-box input{
+    padding:8px;
+    border:none;
+    border-radius:5px;
+}
+
+.search-box button{
+    padding:8px 15px;
+    background:#ff9800;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+}
+
+.popup-content{
+    background:white;
+    width:350px;
+    margin:120px auto;
+    padding:20px;
+    text-align:center;
+}
+.dark{
+    background:#121212;
+    color:white;
+}
+
+.dark .book{
+    background:#222;
+    color:white;
+}
+
+.dark header,
+.dark footer,
+.dark .newsletter{
+    background:black;
+}
+/* Category Section */
+
+.categories{
+    text-align:center;
+    padding:50px 20px;
+    background:#f8f9fa;
+}
+
+.categories h2{
+    color:#4a148c;
+    margin-bottom:25px;
+    font-size:32px;
+}
+
+.categories button{
+    background:#4a148c;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    margin:8px;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.categories button:hover{
+    background:#ff9800;
+    transform:translateY(-3px);
+}
+
+.categories button:active{
+    transform:scale(0.95);
+}
+
+#darkBtn{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    background:#ff9800;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+#darkBtn:hover{
+    background:#e68900;
+}
+
+/* Dark Mode Styles */
+
+.dark{
+    background:#121212;
+    color:white;
+}
+
+.dark header{
+    background:#000;
+}
+
+.dark footer{
+    background:#000;
+}
+
+.dark .book{
+    background:#222;
+    color:white;
+}
+
+.dark .category-card{
+    background:#222;
+    color:white;
+}
+
+.dark .categories{
+    background:#1a1a1a;
+}
+
+.dark .feature{
+    background:#222;
+    color:white;
+}
+
+.dark input{
+    background:#333;
+    color:white;
+    border:1px solid #555;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+   <div class="cart">
+    🛒 Cart (<span id="cartCount">0</span>)
+</div>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="category.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html"> Cart</a>
+    </nav>
+    <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search books...">
+    <button onclick="searchBooks()">Search</button>
+</div>
+<button id="darkBtn">🌙 Dark Mode</button>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Discover Your Next Favorite Book</h1>
+        <p>Thousands of books from every genre at your fingertips.</p>
+
+    </div>
+</section>
+
+<section class="features">
+
+    <h2>Why Choose Us?</h2>
+
+    <div class="feature-container">
+
+        <div class="feature">
+            <h3>📖 Huge Collection</h3>
+            <p>Explore thousands of books from top authors.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🚚 Fast Delivery</h3>
+            <p>Quick and secure delivery across India.</p>
+        </div>
+
+        <div class="feature">
+            <h3>💰 Best Prices</h3>
+            <p>Get books at affordable prices and discounts.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="books">
+
+    <h2>Best Sellers</h2>
+
+    <div class="book-container">
+
+        <div class="book selfhelp">
+    <div class="book-info">
+        <h3>Atomic Habits</h3>
+        <p class="price">499</p>
+
+        <button onclick="addToCart(
+            'Atomic Habits',
+            499
+        )">
+        Add To Cart
+        </button>
+    </div>
+</div>
+
+<div class="book selfhelp">
+    <div class="book-info">
+        <h3>IKIGAI</h3>
+        <p class="price">499</p>
+
+        <button onclick="addToCart(
+            'IKIGAI',
+            499
+        )">
+        Add To Cart
+        </button>
+    </div>
+</div>
+
+<div class="book selfhelp">
+    <div class="book-info">
+        <h3>It Ends With Us</h3>
+        <p class="price">499</p>
+
+        <button onclick="addToCart(
+            'It Ends With Us',
+            499
+        )">
+        Add To Cart
+        </button>
+    </div>
+</div>
+
+<div class="book selfhelp">
+    <div class="book-info">
+        <h3>It Ends With Us</h3>
+        <p class="price">499</p>
+
+        <button onclick="addToCart(
+            'Deep Work',
+            499
+        )">
+        Add To Cart
+        </button>
+    </div>
+</div>
+
+    </div>
+
+</section>
+
+<section class="categories">
+
+<h2>Categories</h2>
+
+<div class="category-card">
+    <a href="fiction.html">
+        <h3>📖 Fiction</h3>
+    </a>
+</div>
+
+<div class="category-card">
+    <a href="business.html">
+        <h3>💼 Business</h3>
+    </a>
+</div>
+
+<div class="category-card">
+    <a href="selfhelp.html">
+        <h3>🌟 Self Help</h3>
+    </a>
+</div>
+
+<div class="category-card">
+    <a href="technology.html">
+        <h3>💻 Technology</h3>
+    </a>
+</div>
+
+</section>
+
+<section class="newsletter">
+
+    <h2>Subscribe to Our Newsletter</h2>
+    <br>
+
+    <input type="email" placeholder="Enter your email">
+
+    <button>Subscribe</button>
+
+</section>
+
+<footer>
+    <p>© 2026 PageTurner. All Rights Reserved.</p>
+</footer>
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <span onclick="closePopup()">❌</span>
+        <h2 id="bookTitle"></h2>
+        <p>Book Description Here</p>
+    </div>
+</div>
+
+<script>
+
+const darkBtn =
+document.getElementById("darkBtn");
+
+darkBtn.addEventListener("click", function(){
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+        darkBtn.innerHTML = "☀️ Light Mode";
+    }
+    else{
+        darkBtn.innerHTML = "🌙 Dark Mode";
+    }
+
+});
+
+</script>
+</body>
+</html>

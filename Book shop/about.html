@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - PageTurner</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+/* Header */
+
+header{
+    background:#4a148c;
+    color:white;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+nav a:hover{
+    color:#ffd54f;
+}
+
+/* Hero */
+
+.about-hero{
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(rgba(74,20,140,0.8),
+    rgba(74,20,140,0.8));
+    color:white;
+}
+
+.about-hero h1{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+/* About Section */
+
+.about-section{
+    padding:60px 8%;
+    text-align:center;
+}
+
+.about-section h2{
+    color:#4a148c;
+    margin-bottom:20px;
+}
+
+.about-section p{
+    max-width:900px;
+    margin:auto;
+    line-height:1.8;
+}
+
+/* Mission Vision */
+
+.mission-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    justify-content:center;
+    padding:40px 8%;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    width:350px;
+    text-align:center;
+}
+
+.card h2{
+    color:#4a148c;
+    margin-bottom:15px;
+}
+
+/* Features */
+
+.features{
+    padding:60px 8%;
+    text-align:center;
+}
+
+.feature-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.feature{
+    background:white;
+    width:280px;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Team */
+
+.team{
+    padding:60px 8%;
+    text-align:center;
+}
+
+.team h2{
+    color:#4a148c;
+    margin-bottom:30px;
+}
+
+.team-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.member{
+    background:white;
+    width:250px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.member img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+* Newsletter */
+
+.newsletter{
+    background:#4a148c;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.newsletter input{
+    padding:12px;
+    width:300px;
+    border:none;
+    border-radius:5px;
+}
+
+.newsletter button{
+    padding:12px 20px;
+    background:#ff9800;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+/* Footer */
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* Dark Mode */
+
+.dark{
+    background:#121212;
+    color:white;
+}
+
+.dark .card,
+.dark .feature,
+.dark .member{
+    background:#222;
+    color:white;
+}
+
+.dark header,
+.dark footer{
+    background:black;
+}
+
+#darkBtn{
+    padding:8px 15px;
+    border:none;
+    border-radius:5px;
+    background:#ff9800;
+    color:white;
+    cursor:pointer;
+}
+
+/* Newsletter */
+
+.newsletter{
+    background:#4a148c;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.newsletter input{
+    padding:12px;
+    width:300px;
+    border:none;
+    border-radius:5px;
+}
+
+.newsletter button{
+    padding:12px 20px;
+    background:#ff9800;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">📚 PageTurner</div>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="books.html">Books</a>
+    <a href="category.html">Categories</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">Cart</a>
+</nav>
+
+<button id="darkBtn">🌙 Dark Mode</button>
+
+</header>
+
+<section class="about-hero">
+
+<h1>About PageTurner</h1>
+
+<p>
+Your trusted destination for discovering amazing books.
+</p>
+
+</section>
+
+<section class="about-section">
+
+<h2>Who We Are</h2>
+
+<p>
+PageTurner is an online bookstore dedicated to bringing readers
+closer to the books they love. From fiction and self-help to
+technology and business books, we provide a wide collection
+for every type of reader.
+</p>
+
+</section>
+
+<section class="mission-container">
+
+<div class="card">
+    <h2>🎯 Our Mission</h2>
+    <p>
+    To make reading accessible, enjoyable, and affordable
+    for everyone.
+    </p>
+</div>
+
+<div class="card">
+    <h2>🚀 Our Vision</h2>
+    <p>
+    To become the most loved online bookstore by connecting
+    readers with knowledge and inspiration.
+    </p>
+</div>
+
+</section>
+
+<section class="features">
+
+<h2>Why Choose Us?</h2>
+<br>
+
+<div class="feature-container">
+
+<div class="feature">
+    <h3>📚 Huge Collection</h3>
+    <p>Thousands of books across multiple genres.</p>
+</div>
+
+<div class="feature">
+    <h3>💰 Affordable Prices</h3>
+    <p>Best prices and exciting discounts.</p>
+</div>
+
+<div class="feature">
+    <h3>🚚 Fast Delivery</h3>
+    <p>Quick and reliable delivery service.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="team">
+
+<h2>Meet Our Team</h2>
+
+<div class="team-container">
+
+<div class="member">
+    <img src="https://via.placeholder.com/120" alt="">
+    <h3>Sakshi Pawar</h3>
+    <p>Founder & Developer</p>
+</div>
+
+<div class="member">
+    <img src="https://via.placeholder.com/120" alt="">
+    <h3>Team Member</h3>
+    <p>Content Manager</p>
+</div>
+
+<div class="member">
+    <img src="https://via.placeholder.com/120" alt="">
+    <h3>Team Member</h3>
+    <p>Customer Support</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="newsletter">
+
+    <h2>Subscribe to Our Newsletter</h2>
+    <br>
+
+    <input type="email" placeholder="Enter your email">
+
+    <button>Subscribe</button>
+
+</section>
+
+<footer>
+<p>© 2026 PageTurner | All Rights Reserved</p>
+</footer>
+
+<script>
+
+document.getElementById("darkBtn")
+.addEventListener("click",()=>{
+
+    document.body.classList.toggle("dark");
+
+});
+
+</script>
+
+</body>
+</html>
